@@ -74,23 +74,20 @@ app.delete("/users/:uid", (req, res) => {
 
 app.patch("/users/:uid", (req, res) => {
   const uid = Number(req.params.uid);
-  const index = users.findIndex((u) => Number(u.uid) === uid);
+  const user = users.find((u) => Number(u.uid) === uid);
 
-  if (index === -1) {
+  if (!user) {
     return res.status(404).json({ message: "User not found" });
   }
 
-  users[index] = {
-    attendence: req.body.attendence,
-    uid: uid,
-    total_subject: req.body.total_subject,
-    bonus: req.body.bonus,
-    name: req.body.name,
-  };
+  if (req.body.attendence) user.attendence = req.body.attendence;
+  if (req.body.total_subject) user.total_subject = req.body.total_subject;
+  if (req.body.bonus) user.bonus = req.body.bonus;
+  if (req.body.name) user.name = req.body.name;
 
   return res.status(200).json({
     message: "User updated",
-    user: users[index],
+    user,
   });
 });
 
